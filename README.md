@@ -38,5 +38,5 @@ pytest
 
 ## Données
 
-Données du défi (portail opendata Togo), complétées par la Banque mondiale et NASA POWER.
+Données du défi (portail opendata Togo), complétées par la Banque mondiale, NASA POWER et Our World in Data.
 Détails des sources et licences : [donnees/complements/SOURCES.md](donnees/complements/SOURCES.md).
