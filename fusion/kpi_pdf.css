@@ -1,0 +1,17 @@
+@page { size: A4; margin: 18mm 17mm 18mm;
+  @bottom-left { content: "Atlas Énergie-Forêt Togo · Dictionnaire des KPI"; font: 8pt Arial, sans-serif; color: #66716B }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 8pt Arial, sans-serif; color: #66716B } }
+body { font: 9.5pt/1.45 Arial, "Liberation Sans", sans-serif; color: #0F1A16; max-width: none; margin: 0; padding: 0 }
+header h1 { font-size: 24pt; color: #0B4A3F; margin: 0 0 4pt; text-align: left }
+header .subtitle { font-size: 11pt; color: #4A554F; margin: 0 0 14pt; text-align: left }
+h1, h2 { font-size: 15pt; color: #0B4A3F; border-bottom: 1.5pt solid #0B4A3F; padding-bottom: 3pt; margin: 22pt 0 8pt; break-after: avoid }
+h3 { font-size: 11pt; margin: 12pt 0 3pt; break-after: avoid }
+section.level3 { break-inside: avoid }
+ul, ol { margin: 0; padding-left: 14pt } li { margin: 1pt 0 }
+li p { margin: 0 }
+a { color: #10695A; text-decoration: none }
+code { font: 8pt "DejaVu Sans Mono", monospace; background: #F0F4F2; padding: 0 2pt; overflow-wrap: anywhere; white-space: normal }
+table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 8.5pt; break-inside: avoid }
+th { text-align: left; background: #E3EDE9 } th, td { padding: 4pt 5pt; border-bottom: .5pt solid #C6D0C9; vertical-align: top }
+nav#TOC { columns: 2; font-size: 9pt } nav#TOC ul { list-style: none; padding-left: 0 } nav#TOC ul ul { padding-left: 10pt }
+nav#TOC > ul > li { margin-bottom: 7pt } nav#TOC > ul > li > a { font-weight: bold }
