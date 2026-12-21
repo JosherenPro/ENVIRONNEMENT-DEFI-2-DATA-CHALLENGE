@@ -1,4 +1,4 @@
-"""KPI T1 à T6 : climat et besoins en énergie (`fusion/KPI_DICTIONNAIRE.md`, § 6)."""
+"""KPI T1 à T6 : climat et besoins en énergie (`Dictionnaire_KPI_Defi2.pdf`, § 6)."""
 
 from __future__ import annotations
 

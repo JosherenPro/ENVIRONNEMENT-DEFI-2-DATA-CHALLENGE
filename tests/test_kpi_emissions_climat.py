@@ -1,4 +1,4 @@
-"""KPI G1-G6 et T1-T6 contre les valeurs de `fusion/KPI_DICTIONNAIRE.md`."""
+"""KPI G1-G6 et T1-T6 contre les valeurs de `Dictionnaire_KPI_Defi2.pdf`."""
 
 from __future__ import annotations
 

@@ -1,7 +1,7 @@
 """Les 40 KPI du tableau de bord : un seul endroit où chaque chiffre est calculé.
 
 Chaque module expose `calculer() -> dict[str, dict]`, une fiche par identifiant
-du dictionnaire (`fusion/KPI_DICTIONNAIRE.md`). Les valeurs ne sont pas
+du dictionnaire (`Dictionnaire_KPI_Defi2.pdf`). Les valeurs ne sont pas
 arrondies ici : l'arrondi appartient à l'affichage.
 """
 
