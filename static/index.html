@@ -6,7 +6,7 @@
 <meta name="description" content="Atlas Énergie-Forêt du Togo — accès à l'électricité, biomasse, bilan carbone, climat et zones protégées.">
 <meta name="color-scheme" content="light dark">
 <script>
-/* Le thème est posé ici, et pas dans atlas.js : le script de la page est chargé
+/* Le thème est posé ici, et pas dans app.js : le script de la page est chargé
    en fin de corps, le fond clair aurait donc clignoté à chaque rafraîchissement
    avant que le mode sombre ne s'applique. */
 (function () {
@@ -852,7 +852,7 @@
 <script src="static/js/plotly.min.js?v=fusion7"></script>
 <script>
   /* Données calculées côté serveur à partir de opendata_togo/ — jamais saisies.
-     atlas.js lit window.ATLAS_DATA dès son exécution : il n'est ajouté qu'après. */
+     socle.js lit window.ATLAS_DATA dès son exécution : les scripts ne sont ajoutés qu'après. */
   (() => {
     const echec = (erreur) => {
       const avis = document.createElement('div');
@@ -867,10 +867,14 @@
       .then(([donnees, kpi]) => {
         window.ATLAS_DATA = donnees;
         window.ATLAS_KPI = kpi;
-        const script = document.createElement('script');
-        script.src = 'static/js/atlas.js?v=fusion7';
-        script.onerror = () => echec(new Error('atlas.js'));
-        document.body.appendChild(script);
+        // scripts classiques à portée partagée : l'ordre compte, app.js en dernier
+        for (const nom of ['socle', 'pages/apercu', 'pages/electricite', 'pages/biomasse', 'pages/carbone', 'pages/climat', 'pages/carto', 'pages/reco', 'app']) {
+          const script = document.createElement('script');
+          script.src = `static/js/${nom}.js?v=fusion8`;
+          script.async = false;
+          script.onerror = () => echec(new Error(nom + '.js'));
+          document.body.appendChild(script);
+        }
       })
       .catch(echec);
   })();
