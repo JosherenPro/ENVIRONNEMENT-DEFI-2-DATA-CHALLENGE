@@ -1,4 +1,4 @@
-"""KPI G1 à G6 : émissions de gaz à effet de serre (`Dictionnaire_KPI_Defi2.pdf`, § 5)."""
+"""KPI G1 à G6 : émissions de gaz à effet de serre (`Dictionnaire_KPI_Defi2.pdf`, § 6)."""
 
 from __future__ import annotations
 
