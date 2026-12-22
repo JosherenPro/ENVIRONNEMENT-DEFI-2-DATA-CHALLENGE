@@ -29,7 +29,7 @@ pytest
 | Chemin | Rôle |
 |---|---|
 | `main.py` | serveur et API |
-| `axes/`, `figures.py` | calculs et graphiques |
+| `axes/`, `figures/` | calculs et graphiques |
 | `kpi/` | les 40 indicateurs |
 | `donnees/` | données et chargement |
 | `static/` | interface |

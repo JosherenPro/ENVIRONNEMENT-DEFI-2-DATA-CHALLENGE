@@ -56,7 +56,8 @@ def test_donnees_page_sante():
 
 
 @pytest.mark.parametrize("chemin", ["favicon.svg", "css/atlas.css",
-                                    "js/atlas.js", "js/plotly.min.js"])
+                                    "js/socle.js", "js/pages/apercu.js", "js/pages/electricite.js", "js/pages/biomasse.js", "js/pages/carbone.js", "js/pages/climat.js", "js/pages/carto.js", "js/pages/reco.js", "js/app.js",
+                                    "js/plotly.min.js"])
 def test_statique(chemin):
     assert client.get(f"/static/{chemin}").status_code == 200
 
