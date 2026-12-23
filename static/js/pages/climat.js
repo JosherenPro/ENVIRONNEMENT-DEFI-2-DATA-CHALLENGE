@@ -204,31 +204,6 @@ function renderClimat() {
   dire('say-ch-gradient', `Chaque point est une station, du sud (à gauche) au nord (à droite). Il fait`
     + ` plus chaud au nord : à Dapaong, la température maximale dépasse celle de Lomé de`
     + ` <b>${nf(K.T2.valeur, 1)} °C</b> en moyenne (${K.T2.annee}).`);
-  $('in-seuil').onchange = $('in-base').onchange = renderFraicheur;
-  renderFraicheur();
-}
-
-let _fraicheur = 0;
-async function renderFraicheur() {
-  const q = { seuil: $('in-seuil').value, base: $('in-base').value }, tour = ++_fraicheur;
-  let r, corps;
-  try {
-    r = await fetch('api/fraicheur?' + new URLSearchParams(q));
-    corps = await r.json();
-  } catch (e) { r = { ok: false }; corps = { erreur: 'Calcul indisponible : vérifiez la connexion.' }; }
-  if (tour !== _fraicheur) return;       // un réglage plus récent a été demandé
-  if (!r.ok) {
-    $('say-ch-fraicheur').textContent = corps.erreur || 'Seuils invalides.';
-    return;
-  }
-  const par = Object.entries(corps).sort((a, b) => b[1].degres_jours - a[1].degres_jours);
-  dire('say-ch-fraicheur', `Plus la barre est longue, plus il faut rafraîchir les bâtiments (degrés-jours :`
-    + ` les degrés au-dessus de la base, additionnés jour après jour). `
-    + (par[0][1].degres_jours > 0
-      ? `Le plus fort besoin est à <b>${par[0][0]}</b> : ${nf(par[0][1].degres_jours, 0)} degrés-jours par an,`
-        + ` avec ${nf(par[0][1].mois, 1)} mois par an où la maximale atteint ${nf(+q.seuil, 1)} °C.`
-      : `Aucune station ne dépasse cette base.`));
-  tracer('ch-fraicheur', { ...q, h: 340 });
 }
 
 //: courbe d'évolution en SVG, cadrée sur sa propre amplitude : on y lit une
