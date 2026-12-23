@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="icon" href="static/favicon.svg?v=fusion7" type="image/svg+xml">
-<link rel="stylesheet" href="static/css/atlas.css?v=fusion9">
+<link rel="stylesheet" href="static/css/atlas.css?v=fusion11">
 </head>
 <body>
 <div class="app">
@@ -355,30 +355,6 @@
             <div class="src" id="say-rythme"></div>
           </div>
         </div>
-        <div class="c6">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Enquêtes auprès d'entreprises : fréquence des coupures.</span></button>Coupures subies par les entreprises</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-coupures"></div></div>
-            <div class="src" id="say-ch-coupures"></div>
-          </div>
-        </div>
-
-        <div class="c6">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Part de la population ayant l'électricité, au Togo et chez ses voisins.</span></button>Accès à l'électricité, Togo et voisins</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="chart" id="ch-voisins"></div></div>
-            <div class="src" id="say-ch-voisins"></div>
-          </div>
-        </div>
-
       </div>
     </section>
 
@@ -615,20 +591,6 @@
           </div>
         </div>
 
-        <div class="c12">
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <div class="panel-title"><button class="aide" type="button" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Mois chauds et degrés-jours par station. Les seuils sont des conventions réglables.</span></button>Besoin de fraîcheur</div>
-              </div>
-            </div>
-            <div class="panel-body"><div class="reglages"><label>Seuil de mois chaud (°C) <input class="fs" type="number" id="in-seuil" min="15" max="45" step="0.5" value="35"></label><label>Base des degrés-jours (°C) <input class="fs" type="number" id="in-base" min="15" max="45" step="0.5" value="24"></label></div><div class="chart" id="ch-fraicheur"></div></div>
-            <div class="src" id="say-ch-fraicheur"></div>
-          </div>
-        </div>
-
-
-
       </div>
     </section>
 
@@ -830,7 +792,7 @@
         // scripts classiques à portée partagée : l'ordre compte, app.js en dernier
         for (const nom of ['socle', 'pages/apercu', 'pages/electricite', 'pages/biomasse', 'pages/carbone', 'pages/climat', 'pages/carto', 'pages/reco', 'app']) {
           const script = document.createElement('script');
-          script.src = `static/js/${nom}.js?v=fusion9`;
+          script.src = `static/js/${nom}.js?v=fusion11`;
           script.async = false;
           script.onerror = () => echec(new Error(nom + '.js'));
           document.body.appendChild(script);
