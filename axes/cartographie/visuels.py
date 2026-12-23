@@ -305,7 +305,9 @@ def fig_carte(sites: pd.DataFrame, hauteur: int = 760,
                                   # sous la carte : à droite, elle couvrait le
                                   # pays dès que la carte est étroite
                                   orientation="h", x=0.5, xanchor="center",
-                                  y=-0.01, yanchor="top",
+                                  # ancrée au cadre : en coordonnées du tracé,
+                                  # elle revenait sur la carte au redimensionnement
+                                  yref="container", y=0, yanchor="bottom",
                                   bgcolor="rgba(255,255,255,0.85)", borderwidth=0,
                                   font=dict(size=11), itemsizing="constant",
                                   traceorder="normal"))
