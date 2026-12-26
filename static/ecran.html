@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Énergie et forêts au Togo : électricité, cuisson, forêt et aires protégées. Défi 2 Environnement.">
+<meta name="color-scheme" content="light">
+<title>Énergie et forêts au Togo · Tableau de bord</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/css/atlas.css">
+<link rel="stylesheet" href="static/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="static/css/ecran.css">
+</head>
+<body>
+<div class="up up-fixe" id="up">
+  <header class="up-tete">
+    <img src="static/logo-datalab.svg" alt="Togo AI Lab">
+    <div class="up-titre">
+      <h1>Énergie et forêts au Togo</h1>
+      <div>Défi 2 · Environnement</div>
+    </div>
+    <nav class="up-onglets" aria-label="Onglets">
+      <button type="button" data-page="tableau">Tableau de bord</button>
+      <button type="button" data-page="methode">Méthode et données</button>
+    </nav>
+    <div class="up-filtres" id="filtres">
+      <select class="fs" id="f-region" aria-label="Région"></select>
+      <select class="fs" id="f-prefecture" aria-label="Préfecture"></select>
+    </div>
+  </header>
+
+  <main class="up-grille" id="v-tableau">
+    <section class="up-kpis" id="kpis" aria-label="Chiffres clés"></section>
+
+    <div class="panel up-table">
+      <div class="panel-head"><div><div class="panel-title">
+        <button type="button" class="aide" aria-label="À propos de ce tableau">?<span class="aide-bulle" role="tooltip"><b>Surface protégée</b>Somme des surfaces des forêts classées et zones protégées recensées. Ce n'est pas une mesure de la forêt réellement debout.</span></button>
+        <span id="t-table"></span></div></div></div>
+      <div class="panel-body" id="table"></div>
+    </div>
+
+    <div class="panel up-g1">
+      <div class="panel-head"><div><div class="panel-title">
+        <button type="button" class="aide" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Sur cent habitants, combien ont l'électricité à la maison : tout le pays, les villes, les campagnes.<b>Source</b>Banque mondiale, via opendata.gouv.tg.</span></button>
+        Accès à l'électricité, % des habitants</div></div></div>
+      <div class="panel-body">
+        <div class="up-graphe"><div id="g-elec" role="img" aria-label="Évolution de l'accès à l'électricité"></div></div>
+      </div>
+    </div>
+
+    <div class="up-g2">
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">
+          <button type="button" class="aide" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>Source</b>Banque mondiale, via opendata.gouv.tg.<b>Lecture</b>L'échelle ne part pas de zéro. Aucune donnée ne relie ce recul au manque d'électricité.</span></button>
+          Surface de forêt, km²</div></div></div>
+        <div class="panel-body"><div class="up-graphe"><div id="g-foret" role="img" aria-label="Évolution de la surface de forêt"></div></div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><div><div class="panel-title">
+          <button type="button" class="aide" aria-label="À propos de cette figure">?<span class="aide-bulle" role="tooltip"><b>De quoi il s'agit</b>Combustible principal des ménages pour cuisiner. En ocre : le bois et le charbon de bois.</span></button>
+          <span id="t-cuisson"></span></div></div></div>
+        <div class="panel-body"><div class="up-graphe"><div id="g-cuisson" role="img" aria-label="Combustibles de cuisson des ménages"></div></div></div>
+      </div>
+    </div>
+
+    <div class="panel extensible up-carte" id="p-carte">
+      <div class="panel-head">
+        <div><div class="panel-title">
+          <button type="button" class="aide" aria-label="À propos de la carte">?<span class="aide-bulle" role="tooltip"><b>Ce que montre la carte</b>Plus la préfecture est foncée, plus la mesure choisie est élevée. Les taches orange sont les sites protégés.<b>Ce qu'elle ne montre pas</b>L'accès à l'électricité : aucune donnée n'existe par préfecture.</span></button>
+          Aires protégées par préfecture</div></div>
+        <div class="panel-sel">
+          <select class="fs" id="f-mesure" aria-label="Indicateur de la carte">
+            <option value="km2">Surface protégée</option>
+            <option value="sites">Nombre de sites protégés</option>
+          </select>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="map-wrap"><div id="carte"></div></div>
+        <details class="up-couches" id="couches"></details>
+        <div class="map-legend" id="legende"></div>
+        <div class="up-fiche" id="fiche" hidden></div>
+      </div>
+      <button type="button" class="agrandir" id="agrandir" aria-label="Agrandir la carte" title="Agrandir">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+      </button>
+    </div>
+  </main>
+
+  <main class="page is-active up-methode" id="v-methode" hidden></main>
+</div>
+<div class="voile" id="voile" hidden></div>
+
+<script src="static/js/plotly.min.js"></script>
+<script src="static/vendor/leaflet/leaflet.js"></script>
+<script src="static/js/ecran.js"></script>
+</body>
+</html>
