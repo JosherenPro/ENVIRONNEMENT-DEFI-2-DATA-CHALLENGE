@@ -1,7 +1,7 @@
 """Atlas Énergie-Forêt Togo — serveur du tableau de bord (FastAPI).
 
 Routes : `/`, `/api/donnees`, `/api/kpi`, `/api/simulation`, `/api/fraicheur`,
-`/api/figure/{cle}`, `/api/export/{jeu}.csv`,
+`/api/figure/{cle}`, `/api/export/{jeu}.csv`, `/ecran`, `/api/ecran`,
 `/api/sante`, `/static`.
 Lancement local : `uvicorn main:app` (depuis ce dossier).
 """
@@ -13,12 +13,13 @@ import logging
 from pathlib import Path
 
 import pandas as pd
-from fastapi import FastAPI, Request, Response
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 import donnees
+import ecran
 import figures
 import kpi
 from kpi import climat as kpi_climat, complements, electricite as kpi_electricite
@@ -41,6 +42,36 @@ def _page() -> str:
 @app.get("/", response_class=HTMLResponse)
 def tableau_de_bord():
     return _page()
+
+
+@app.get("/ecran", response_class=HTMLResponse)
+def ecran_unique():
+    """Un seul écran sans défilement, à côté du tableau de bord complet."""
+    return (STATIQUE / "ecran.html").read_text(encoding="utf-8")
+
+
+#: documents remis aux validateurs : nom servi -> fichier de `livrables/`
+LIVRABLES = {"methodologie.pdf": "Methodologie_KPI_Defi2.pdf",
+             "methodologie.docx": "Methodologie_KPI_Defi2.docx",
+             "notebook.ipynb": "Notebook_analyse_KPI_Defi2.ipynb"}
+
+
+@app.get("/ecran/livrables/{nom}")
+def livrable(nom: str):
+    if nom not in LIVRABLES:
+        raise HTTPException(404, "Document inconnu.")
+    fichier = LIVRABLES[nom]
+    return FileResponse(STATIQUE.parent / "livrables" / fichier, filename=fichier)
+
+
+@app.get("/ecran/dictionnaire.pdf")
+def dictionnaire():
+    return FileResponse(STATIQUE.parent / "Dictionnaire_KPI_Defi2.pdf", media_type="application/pdf")
+
+
+@app.get("/api/ecran")
+def api_ecran():
+    return JSONResponse(ecran.construire())
 
 
 @app.get("/api/donnees")
