@@ -34,7 +34,7 @@ pytest
 | `donnees/` | données et chargement |
 | `static/` | interface |
 | `Dictionnaire_KPI_Defi2.pdf` | définition et source de chaque indicateur |
-| `Rapport_Defi2.pptx` | présentation des résultats |
+| `Rapport_Defi2.pptx`, `Rapport_Defi2.pdf` | présentation des résultats, en PowerPoint et en PDF |
 
 ## Données
 
